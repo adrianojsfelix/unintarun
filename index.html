@@ -152,7 +152,7 @@ footer{margin-top:48px;background:var(--blk);color:#fff;border-top:6px solid var
       <h1>Planejamento de cobertura</h1>
       <p class="sub">Circuito UNINTA Run em Itapipoca</p>
     </div>
-    <button type="button" class="seal" id="seal" aria-label="Circuito UNINTA Run Itapipoca: tocar a animação do logo de novo"><video id="logoVid" muted playsinline preload="auto" poster="assets/logo-anim.jpg" width="640" height="360" aria-hidden="true"><source src="assets/logo-anim.webm" type="video/webm"><source src="assets/logo-anim.mp4" type="video/mp4"></video></button>
+    <button type="button" class="seal" id="seal" aria-label="Circuito UNINTA Run Itapipoca: pausar ou retomar a animação do logo" aria-pressed="false"><video id="logoVid" muted loop playsinline preload="auto" poster="assets/logo-anim.jpg" width="640" height="360" aria-hidden="true"><source src="assets/logo-anim.webm" type="video/webm"><source src="assets/logo-anim.mp4" type="video/mp4"></video></button>
   </div>
   <div class="band"></div>
 </header>
@@ -328,12 +328,12 @@ $("q").addEventListener("keydown",ev=>{
   if(ev.key==="Escape"){$("q").value="";$("q").dispatchEvent(new Event("input"))}
 });
 
-/* animação do logo: toca uma vez e para no logo pronto; toque para repetir */
+/* animação do logo em loop; toque para pausar ou retomar */
 const vid=$("logoVid");
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const play=()=>{try{vid.currentTime=0;const r=vid.play();r&&r.catch(()=>{})}catch(_){}};
+const play=()=>{try{const r=vid.play();r&&r.catch(()=>{})}catch(_){}};
 if(!calm)play();
-$("seal").addEventListener("click",play);
+$("seal").addEventListener("click",()=>{if(vid.paused)play();else vid.pause();$("seal").setAttribute("aria-pressed",String(vid.paused))});
 
 /* menu acompanha a rolagem */
 const menu=$("menu");
