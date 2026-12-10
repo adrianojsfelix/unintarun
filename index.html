@@ -133,7 +133,55 @@ button{cursor:pointer}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(calc(100% + 40px));background:var(--blk);color:var(--yel);padding:10px 18px;border-radius:12px;font-weight:700;transition:transform .25s;z-index:40;pointer-events:none}
 .toast.on{transform:translateX(-50%) translateY(0)}
 footer{margin-top:48px;background:var(--blk);color:#fff;border-top:6px solid var(--yel);text-align:center;padding:22px 16px;font-size:14px}
+
+/* chamada para orientações */
+.cta{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;background:var(--blk);color:#fff;border-radius:18px;padding:16px 18px;margin-top:28px;box-shadow:inset 0 0 0 3px var(--yel),0 6px 0 var(--yel);cursor:pointer;text-decoration:none}
+.cta:hover{filter:brightness(1.2)}
+.cta .ex{flex:none;width:48px;height:48px;border-radius:50%;background:var(--red);border:3px solid var(--yel);display:grid;place-items:center;font-weight:800;font-size:28px}
+.cta .ct{flex:1}
+.cta strong{display:block;font-size:clamp(19px,3vw,24px);font-weight:800;color:var(--yel);line-height:1.15}
+.cta span{display:block;font-size:14px;opacity:.92;margin-top:2px}
+.cta .cd{display:inline-block;margin-top:6px;background:var(--yel);color:var(--yelInk);border-radius:8px;padding:2px 9px;font-weight:700;font-size:13px}
+.cta .cd:empty{display:none}
+.cta>svg{flex:none;color:var(--yel)}
+@media(prefers-reduced-motion:no-preference){.cta .ex{animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.1)}}}
+.nav button.ori{color:var(--yel)}
+.nav button.ori b{background:var(--red);color:#fff}
+.nav button.ori.on{background:var(--yel);color:var(--yelInk)}
+
+/* aba de orientações */
+.view[hidden]{display:none}
+.oh{padding-top:clamp(22px,4vw,36px);display:flex;flex-direction:column;gap:14px}
+.back{align-self:flex-start;border:2px solid var(--ink);background:none;border-radius:12px;padding:8px 14px;min-height:44px;font-weight:700}
+.back:hover{background:var(--pale)}
+.oh h2{font-size:clamp(26px,4.6vw,40px);font-weight:800;text-transform:uppercase}
+#ori-t:focus{outline:none}
+.oh .sub2{color:var(--mute);text-transform:uppercase;font-weight:600;margin-top:-8px}
+.when{display:flex;flex-wrap:wrap;background:var(--blue);color:#fff;border-radius:16px;overflow:hidden}
+.when div{flex:1 1 100px;padding:12px 18px;border-right:1px solid #ffffff40}
+.when div:last-child{border-right:0}
+.when small{display:block;font-size:12px;opacity:.85;text-transform:uppercase;font-weight:600}
+.when b{font-size:clamp(18px,2.8vw,24px);font-weight:800;white-space:nowrap}
+.clock{background:var(--yel);color:var(--yelInk);border-radius:14px;padding:12px 18px;font-weight:700}
+.clock svg{vertical-align:-5px;margin-right:6px}
+.clock[hidden]{display:none}
+.clock b{font-size:20px;font-weight:800}
+.olist{display:flex;flex-direction:column;gap:16px;padding-top:18px}
+.ob{padding:12px 18px 16px 26px;display:flex;flex-direction:column;gap:6px}
+.kv{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:4px 10px}
+.kv dt{font-weight:800}.kv dd{margin:0}
+.sched{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.sched li{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px dashed var(--pillH)}
+.sched li:last-child{border-bottom:0}
+.sched time{font-weight:800;font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sched .now{display:none;background:var(--red);color:#fff;border-radius:6px;font-size:12px;font-weight:800;padding:2px 8px}
+.sched li.cur{background:var(--yel);color:var(--yelInk);border-radius:10px;padding-inline:10px;margin-inline:-10px;border-bottom-color:transparent}
+.sched li.cur .now{display:inline-block}
+.sched li.past{opacity:.5}
+.pe .ic{flex:none}
 @media(max-width:600px){
+ .cta{padding:14px}.cta .ex{width:40px;height:40px;font-size:22px}.cta>svg{display:none}
+ .kv{grid-template-columns:minmax(0,1fr)}.when div{padding:10px 12px}.when b{font-size:18px}.kv dd{margin-bottom:6px}
  .top .wrap{flex-direction:column-reverse;align-items:stretch;gap:0;padding-bottom:18px}
  .seal{width:calc(100% + 8vw);margin:0 -4vw}
  .bs{grid-template-columns:minmax(0,1fr);padding-left:18px}
@@ -159,6 +207,7 @@ footer{margin-top:48px;background:var(--blk);color:#fff;border-top:6px solid var
 
 <nav class="nav" aria-label="Etapas"><div class="wrap" id="menu"></div></nav>
 
+<div class="view" id="viewPlan">
 <section class="who wrap" aria-labelledby="who-t">
   <h2 id="who-t">Quem é você?</h2>
   <p class="hint">Toque no seu nome para ver só os seus stories e marcar o que já foi feito.</p>
@@ -174,6 +223,7 @@ footer{margin-top:48px;background:var(--blk);color:#fff;border-top:6px solid var
 </div></div>
 
 <main class="wrap">
+  <a class="cta" href="#orientacoes" id="cta"><span class="ex" aria-hidden="true">!</span><span class="ct"><strong>Orientações importantes – leia antes do evento</strong><span>Domingo, 13/12 · Saída às 2h em frente à Reitoria · Largada às 5h30</span><span class="cd" id="ctaCd"></span></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   <section class="links" aria-label="Links">
     <h3>Links importantes</h3>
     <a class="lk" href="https://drive.google.com/drive/folders/1n96hOJ4k3VDsoRiZc9i9zgoF3rCPOGin?usp=drive_link" target="_blank" rel="noopener"><span>Material para os stories<em>Pasta no Drive, com molduras e artes</em></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
@@ -183,6 +233,33 @@ footer{margin-top:48px;background:var(--blk);color:#fff;border-top:6px solid var
   <div id="stages"></div>
   <p class="empty" id="empty" hidden>Nenhuma tarefa para esta pessoa.</p>
 </main>
+</div>
+
+<div class="view" id="viewOri" hidden>
+<main class="wrap">
+  <section class="oh" aria-labelledby="ori-t">
+    <button type="button" class="back" data-back>← Voltar ao planejamento</button>
+    <h2 id="ori-t" tabindex="-1">Orientações – UNINTA Run</h2>
+    <p class="sub2">Circuito UNINTA Run em Itapipoca</p>
+    <div class="when"><div><small>Data</small><b>13/12</b><small>domingo</small></div><div><small>Saída</small><b>2h</b><small>em frente à Reitoria</small></div><div><small>Largada</small><b>5h30</b></div></div>
+    <p class="clock" id="clock" hidden></p>
+  </section>
+  <div class="olist">
+    <article class="blk"><div class="bh"><span class="pt"><span class="n">01.</span>Saída</span><span class="pe"><svg class="ic" width="24" height="24" aria-hidden="true"><use href="#bus"/></svg><b>Transporte:</b> Embarque pontual às 2h (madrugada)</span></div>
+      <div class="ob"><dl class="kv"><dt>Data</dt><dd>13/12 (domingo)</dd><dt>Horário</dt><dd>2h (madrugada do dia 13/12)</dd><dt>Embarque</dt><dd>Em frente ao prédio da Reitoria</dd></dl></div></article>
+    <article class="blk"><div class="bh"><span class="pt"><span class="n">02.</span>Orientações e Organização</span><span class="pe"><svg class="ic" width="24" height="24" aria-hidden="true"><use href="#clk"/></svg><b>Alinhamento:</b> Início às 3h30</span></div>
+      <div class="ob"><ul class="sched"><li><time>3h30</time><span>Orientações gerais e café da manhã.</span></li><li><time>4h00</time><span>Distribuição das equipes.</span></li></ul></div></article>
+    <article class="blk"><div class="bh"><span class="pt"><span class="n">03.</span>Locomoção ao Longo da Corrida</span><span class="pe"><svg width="28" height="20" aria-hidden="true"><use href="#ppl"/></svg><b>Responsáveis:</b> Alícia e Gabrielle</span></div>
+      <div class="ob"><p class="ar">Reportar deslocamentos e ocorrências no grupo oficial.</p></div></article>
+    <article class="blk"><div class="bh"><span class="pt"><span class="n">04.</span>Segurança</span><span class="pe"><svg class="ic" width="24" height="24" aria-hidden="true"><use href="#shd"/></svg><b>Apoio Oficial:</b> Polícia Militar em todo o percurso</span></div>
+      <div class="ob"><p class="ar">Todo o percurso contará com viaturas e patrulhamento da Polícia Militar, garantindo maior segurança para os staffs, equipes de apoio e participantes durante o evento.</p></div></article>
+    <article class="blk"><div class="bh"><span class="pt"><span class="n">05.</span>Programação UNINTA Run</span><span class="pe"><svg class="ic" width="24" height="24" aria-hidden="true"><use href="#cal"/></svg><b>Cronograma:</b> 4h30 às 7h30</span></div>
+      <div class="ob"><ul class="sched" id="prog"></ul></div></article>
+    <div class="obs"><span class="ex" aria-hidden="true">!</span><p><b>ATENÇÃO:</b> Pedimos que todos cheguem pontualmente para que possamos cumprir toda a programação de forma organizada e sem atrasos. Contamos com o comprometimento de todos!</p></div>
+    <button type="button" class="back" data-back>← Voltar ao planejamento</button>
+  </div>
+</main>
+</div>
 <footer>Planejamento de cobertura · Circuito UNINTA Run em Itapipoca</footer>
 <div class="toast" id="toast" role="status"></div>
 
@@ -191,6 +268,10 @@ footer{margin-top:48px;background:var(--blk);color:#fff;border-top:6px solid var
   <linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f9a31b"/><stop offset=".45" stop-color="#e1306c"/><stop offset="1" stop-color="#7b3fe4"/></linearGradient>
   <symbol id="ig" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="url(#igg)" stroke-width="2.4"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="url(#igg)" stroke-width="2.4"/><circle cx="17.4" cy="6.6" r="1.4" fill="url(#igg)"/></symbol>
   <symbol id="ppl" viewBox="0 0 28 20"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="14" cy="5" r="3"/><circle cx="5.5" cy="6.5" r="2.5"/><circle cx="22.5" cy="6.5" r="2.5"/><path d="M8 18c0-3.6 2.7-6 6-6s6 2.4 6 6M1 17c0-2.8 2-4.6 4.5-4.6M27 17c0-2.8-2-4.6-4.5-4.6"/></g></symbol>
+  <symbol id="bus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v2M16 18v2"/><circle cx="8" cy="14.5" r=".9" fill="currentColor"/><circle cx="16" cy="14.5" r=".9" fill="currentColor"/></g></symbol>
+  <symbol id="clk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+  <symbol id="shd" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8 7.5 9.5 4.3-1.5 7.5-4.9 7.5-9.5V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></g></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
  </defs>
 </svg>
 
@@ -247,11 +328,11 @@ const people=[...new Set(E.flatMap(e=>[...e.by,...e.team]))].sort((a,b)=>a.local
 const bySlug=Object.fromEntries(people.map(p=>[slug(p),p]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
 let done=store.get("uir-done",{});
-let cur=null;
+let cur=null,inOri=false;
 const nm=p=>`<button type="button" class="nm" data-p="${slug(p)}">${esc(p)}</button>`;
 const list=a=>a.length<2?a.map(nm).join(""):a.slice(0,-1).map(nm).join(", ")+" e "+nm(a[a.length-1]);
 
-$("menu").innerHTML=S.map(s=>`<button type="button" data-go="${s.id}"><b>${s.n}</b>${esc(s.t)}</button>`).join("");
+$("menu").innerHTML=`<button type="button" class="ori" data-ori><b>!</b>Orientações</button>`+S.map(s=>`<button type="button" data-go="${s.id}"><b>${s.n}</b>${esc(s.t)}</button>`).join("");
 $("chips").innerHTML=`<button type="button" class="chip all" data-p="">Todos</button>`+people.map(p=>`<button type="button" class="chip" data-p="${slug(p)}" data-k="${esc(fold(p))}">${esc(p)}<small>${E.filter(e=>has(e,p)).length}</small></button>`).join("");
 
 const head=(n,t,team)=>`<div class="bh"><span class="pt"><span class="n">${n}.</span>${esc(t)}</span>${team?`<span class="pe"><svg width="28" height="20" aria-hidden="true"><use href="#ppl"/></svg><b>Equipe:</b> ${list(team)}</span>`:""}</div>`;
@@ -296,7 +377,7 @@ function apply(){
 }
 function setP(s,jump){
   cur=bySlug[s]||null;store.set("uir-person",cur?slug(cur):"");
-  try{history.replaceState(null,"",cur?"#p-"+slug(cur):location.pathname+location.search)}catch(_){}
+  if(!inOri)try{history.replaceState(null,"",cur?"#p-"+slug(cur):location.pathname+location.search)}catch(_){}
   document.documentElement.style.scrollPaddingTop=cur?"130px":"";
   apply();
   if(jump&&cur){const f=document.querySelector(".stage:not([hidden])");f&&f.scrollIntoView({block:"start"})}
@@ -305,7 +386,9 @@ let tt;const toast=m=>{$("toast").textContent=m;$("toast").classList.add("on");c
 
 document.addEventListener("click",ev=>{
   const g=ev.target.closest("[data-go]");
-  if(g){if(!g.classList.contains("off"))$(g.dataset.go).scrollIntoView({block:"start"});return}
+  if(ev.target.closest("[data-ori]")){location.hash="orientacoes";return}
+  if(ev.target.closest("[data-back]")){goPlan();return}
+  if(g){if(inOri){goPlan();requestAnimationFrame(()=>$(g.dataset.go).scrollIntoView({block:"start"}));return}if(!g.classList.contains("off"))$(g.dataset.go).scrollIntoView({block:"start"});return}
   const c=ev.target.closest("[data-p]");
   if(c){const s=c.dataset.p;if(c.classList.contains("nm")){setP(cur&&slug(cur)===s?"":s,false)}else setP(s,!!s);return}
   const f=ev.target.closest("[data-f]");
@@ -346,7 +429,35 @@ const spy=new IntersectionObserver(es=>{
 },{rootMargin:"-30% 0px -60% 0px"});
 S.forEach(s=>spy.observe($(s.id)));
 
-const fromHash=()=>{const h=location.hash.slice(1);if(h.startsWith("p-"))setP(h.slice(2),false);else setP(store.get("uir-person",""),false)};
+/* aba de orientações */
+const P=[["4h30","Concentração com DJ."],["5h00","Aquecimento."],["5h30","Largada de todos os percursos."],["5h45","Abertura da Arena UNINTA Run."],["5h46","Aulão de Ritmos."],["6h00","Liberação das quadras."],["7h00","Atração musical."],["7h30","Premiação."]];
+$("prog").innerHTML=P.map(([t,x])=>`<li data-t="${t}"><time>${t}</time><span>${esc(x)}</span><span class="now">Agora</span></li>`).join("");
+const DEP=new Date(2026,11,13,2,0),END=new Date(2026,11,13,9,0);
+const mins=t=>{const [h,m]=t.split("h");return +h*60+(+m||0)};
+function tick(){
+  const now=new Date(),ms=DEP-now;let txt="",big="";
+  if(ms>0){const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+    big=(d?d+(d>1?" dias ":" dia "):"")+(h||d?h+" h ":"")+(d?"":m+" min");txt="Faltam "+big.trim()+" para o embarque";}
+  else if(now<END)txt="É hoje! Acompanhe a programação abaixo";
+  $("ctaCd").textContent=txt;
+  const c=$("clock");c.hidden=!txt;c.innerHTML=ms>0?`<svg width="22" height="22" aria-hidden="true"><use href="#clk"/></svg> Faltam <b>${esc(big.trim())}</b> para o embarque`:esc(txt);
+  const day=now.getFullYear()===2026&&now.getMonth()===11&&now.getDate()===13,nm=now.getHours()*60+now.getMinutes();
+  let curI=-1;if(day)P.forEach(([t],i)=>{if(mins(t)<=nm)curI=i});
+  document.querySelectorAll("#prog li").forEach((li,i)=>{li.classList.toggle("cur",i===curI&&nm<mins("7h30")+60);li.classList.toggle("past",day&&i<curI)});
+}
+tick();setInterval(tick,30000);
+let lastPlan="";
+function goPlan(){location.hash=lastPlan||"";if(!lastPlan)fromHash()}
+function show(ori){
+  inOri=ori;$("viewOri").hidden=!ori;$("viewPlan").hidden=ori;
+  document.querySelector("[data-ori]").classList.toggle("on",ori);
+  if(ori){window.scrollTo({top:0});$("ori-t").focus({preventScroll:true})}
+}
+const fromHash=()=>{const h=location.hash.slice(1);
+  if(h==="orientacoes"){if(!inOri)lastPlan=cur?"p-"+slug(cur):"";show(true);setP(cur?slug(cur):"",false);return}
+  const was=inOri;show(false);
+  if(h.startsWith("p-"))setP(h.slice(2),false);else setP(store.get("uir-person",""),false);
+  if(was)window.scrollTo({top:document.querySelector(".nav").offsetTop})};
 window.addEventListener("hashchange",fromHash);
 fromHash();
 }
