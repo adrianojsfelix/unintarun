@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cobertura UNINTA Run Itapipoca</title>
+<meta name="claude:search" content="Portal do planejamento de cobertura de stories de uma corrida de rua, com menu das etapas do evento e acesso rápido por nome da equipe. Ao clicar num nome, só aparecem as tarefas daquela pessoa. Visual de pista de atletismo com cartões em estilo número de peito, frases temáticas com botão de copiar e links do Drive.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: energético e prático, um roteiro de campo para quem está cobrindo a corrida
+   IDEA: a pista de atletismo e o número de peito do corredor
+   PICTURE: faixa cor de pista com raias e o percurso com os 12 pontos de controle
+   COLOUR and TYPE: terracota da pista, branco das raias, amarelo de cronômetro; Barlow Condensed + Barlow
+   LAYOUT: menu fixo no topo, nomes logo abaixo, etapas em sequência com cartões-número */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4f1,#121315);--card:light-dark(#fff,#1c1e21);--ink:light-dark(#17191c,#eeeae5);
+--mute:light-dark(#5c6066,#a3a7ad);--line:light-dark(#e3ded7,#2d3034);
+--track:light-dark(#c9452e,#8e2f1f);--track2:light-dark(#b23b26,#7a2819);--hi:#ffd83d;--hiInk:#1a1400;
+--soft:light-dark(#fbe9e4,#2a1c19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:124px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+
+/* menu */
+.nav{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--bg);box-shadow:0 2px 10px #0003}
+.nav .in{display:flex;align-items:center;gap:14px;padding:8px max(4vw,12px);max-width:1320px;margin:auto}
+.logo{display:flex;align-items:center;gap:8px;font:800 20px/1 "Barlow Condensed",sans-serif;white-space:nowrap;text-decoration:none}
+.logo svg{flex:none}
+.menu{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.menu::-webkit-scrollbar{display:none}
+.menu button{flex:none;border:0;background:none;padding:10px 11px;min-height:44px;border-radius:8px;font:600 16px/1 "Barlow Condensed",sans-serif;color:inherit;opacity:.85;white-space:nowrap}
+.menu button:hover{background:#fff2;opacity:1}
+.menu button.off{opacity:.3;cursor:default;background:none}
+.menu button b{color:var(--hi);margin-right:4px}
+
+/* faixa da pista */
+.hero{position:relative;background:var(--track);color:#fff;overflow:hidden}
+.hero .lanes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .in{position:relative;max-width:1320px;margin:auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 28px}
+.hero h1{font-size:clamp(34px,6vw,56px);margin:0 0 6px;font-weight:800}
+.hero p{margin:0;max-width:62ch;opacity:.92}
+.qa{margin-top:22px;background:#0000002e;border-radius:14px;padding:14px}
+.qa h2{font-size:20px;margin:0 0 10px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid #ffffff70;background:#ffffff14;color:#fff;border-radius:999px;padding:8px 14px;min-height:44px;font:600 17px/1 "Barlow Condensed",sans-serif;display:inline-flex;align-items:center;gap:7px}
+.chip small{font:600 12px/1 Barlow,sans-serif;background:#ffffff2e;border-radius:99px;padding:3px 7px}
+.chip:hover{background:#ffffff2e}
+.chip[aria-pressed=true]{background:var(--hi);color:var(--hiInk);border-color:var(--hi)}
+.chip[aria-pressed=true] small{background:#0002}
+.chip.all{border-style:dashed}
+
+/* barra de filtro */
+.who{display:none;position:sticky;top:60px;z-index:15;background:var(--hi);color:var(--hiInk)}
+.who.on{display:block}
+.who .in{max-width:1320px;margin:auto;padding:10px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.who strong{font:800 22px/1 "Barlow Condensed",sans-serif}
+.who button{margin-left:auto;border:2px solid var(--hiInk);background:none;border-radius:99px;padding:8px 14px;min-height:44px;font-weight:600}
+
+main{max-width:1320px;margin:auto;padding:0 max(4vw,16px) 64px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:28px 0 8px}
+.lk{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;min-height:64px}
+.lk:hover{border-color:var(--track)}
+.lk span{display:block;font-weight:600;line-height:1.25}
+.lk em{font-style:normal;color:var(--mute);font-size:14px}
+.lk svg{flex:none;color:var(--track)}
+
+.stage{padding-top:36px}
+.stage[hidden]{display:none}
+.sh{display:flex;align-items:baseline;gap:12px;border-bottom:3px solid var(--ink);padding-bottom:8px;margin-bottom:16px}
+.sh .n{font:800 44px/1 "Barlow Condensed",sans-serif;color:var(--track)}
+.sh h2{font-size:clamp(30px,4vw,40px);margin:0}
+.intro{background:var(--soft);border-radius:12px;padding:12px 16px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+
+/* cartão número de peito */
+.bib{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.bib[hidden]{display:none}
+.bt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:var(--track);color:#fff;position:relative}
+.bt::before,.bt::after{content:"";position:absolute;top:8px;width:7px;height:7px;border-radius:50%;background:var(--card)}
+.bt::before{left:7px}.bt::after{right:7px}
+.bt .st{font:800 30px/1 "Barlow Condensed",sans-serif;padding-left:6px}
+.tag{font:700 14px/1 "Barlow Condensed",sans-serif;background:#ffffff2e;padding:5px 9px;border-radius:99px;white-space:nowrap;margin-right:6px}
+.bb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.bb p{margin:0}
+.role{display:grid;grid-template-columns:5.6em 1fr;gap:4px 8px;font-size:15px;align-items:start}
+.role dt{color:var(--mute);padding-top:7px}
+.role dd{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.pp{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:5px 11px;min-height:34px;font-weight:600;font-size:15px}
+.pp:hover{border-color:var(--track)}
+.pp.me{background:var(--hi);color:var(--hiInk);border-color:var(--hi)}
+.mine{font:700 14px/1.2 Barlow,sans-serif;background:var(--hi);color:var(--hiInk);border-radius:8px;padding:7px 10px;align-self:flex-start}
+.q{margin:auto 0 0;border-left:4px solid var(--track);background:var(--soft);border-radius:0 10px 10px 0;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.q blockquote{margin:0;font:600 19px/1.25 "Barlow Condensed",sans-serif}
+.q small{display:block;color:var(--mute);font:500 13px/1.4 Barlow,sans-serif;margin-bottom:2px}
+.cp{flex:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 10px;min-height:36px;font-size:14px;font-weight:600}
+.note{margin-top:14px;border:2px dashed var(--track);border-radius:12px;padding:12px 16px}
+.note b{color:var(--track)}
+.empty{text-align:center;padding:48px 16px;color:var(--mute)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;text-align:center;padding:24px 16px}
+@media(max-width:600px){.nav .in{gap:6px}.logo span{display:none}.who{top:60px}.sh .n{font-size:36px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.bib{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Etapas do evento"><div class="in">
+  <a class="logo" href="#" id="top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="4" width="24" height="18" rx="4" fill="#ffd83d"/><circle cx="5" cy="8" r="1.5" fill="#17191c"/><circle cx="21" cy="8" r="1.5" fill="#17191c"/><text x="13" y="18.5" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="11" fill="#17191c">RUN</text></svg><span>UNINTA Run</span></a>
+  <div class="menu" id="menu"></div>
+</div></nav>
+
+<header class="hero">
+  <svg class="lanes" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3">
+      <path d="M-20 330 C300 250 520 380 800 280 S1120 120 1240 160"/>
+      <path d="M-20 370 C300 290 520 420 800 320 S1120 160 1240 200"/>
+      <path d="M-20 410 C300 330 520 460 800 360 S1120 200 1240 240"/>
+    </g>
+    <path d="M-20 350 C300 270 520 400 800 300 S1120 140 1240 180" fill="none" stroke="#ffd83d" stroke-opacity=".5" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+  </svg>
+  <div class="in">
+    <h1>Cobertura de stories · Circuito UNINTA Run em Itapipoca</h1>
+    <p>Roteiro completo da cobertura, etapa por etapa. Toque no seu nome para ver só o que é seu.</p>
+    <section class="qa" aria-labelledby="qa-t">
+      <h2 id="qa-t">Acesso rápido por nome</h2>
+      <div class="chips" id="chips"></div>
+    </section>
+  </div>
+</header>
+
+<div class="who" id="who" aria-live="polite"><div class="in">
+  <strong id="whoName"></strong><span id="whoSum"></span>
+  <button type="button" id="clear">Ver tudo</button>
+</div></div>
+
+<main>
+  <section class="links" aria-label="Links importantes">
+    <a class="lk" href="https://drive.google.com/drive/folders/1n96hOJ4k3VDsoRiZc9i9zgoF3rCPOGin?usp=drive_link" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg><div><span>Material para os stories</span><em>Pasta no Drive · molduras e artes</em></div></a>
+    <a class="lk" href="https://drive.google.com/open?id=17FWyfSTYhv4zp5l0CPXRDXUUOF0YWav-&amp;usp=drive_fs" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><div><span>Mapa de orientações dos staffs</span><em>Arquivo no Drive</em></div></a>
+    <a class="lk" href="https://drive.google.com/drive/folders/1u1kZkMMVpvGxtRIsdA9WjsLO8vmONdze?usp=sharing" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><div><span>Armazenar registros da cobertura</span><em>Envie fotos e vídeos aqui</em></div></a>
+  </section>
+  <div id="stages"></div>
+  <p class="empty" id="empty" hidden>Nenhuma tarefa encontrada para esta pessoa.</p>
+</main>
+<footer>Planejamento de cobertura · Circuito UNINTA Run em Itapipoca</footer>
+
+<script>
+{
+const S=[
+ {id:"abertura",n:"01",t:"Abertura"},
+ {id:"aquecimento",n:"02",t:"Aquecimento"},
+ {id:"largada",n:"03",t:"Largada"},
+ {id:"ativacao",n:"04",t:"Ativação"},
+ {id:"percurso",n:"05",t:"Percurso",intro:"Participantes nos trajetos de 3, 5 e 10 km. Pontos de hidratação, ativações, público e equipes incentivando. Os stories do percurso devem seguir a ordem correta de publicação (Story 07 → Story 11).",
+  notes:["Após a finalização do percurso, as equipes retornarão ao UNINTA Itapipoca para dar continuidade à cobertura em outros pontos."]},
+ {id:"chegada",n:"06",t:"Chegada"},
+ {id:"premiacao",n:"07",t:"Premiação",notes:["Para os stories, o foco deve ser nas premiações dos pódios das categorias de 5 km e 10 km. A premiação será individual, contemplando atletas das categorias masculina e feminina."]},
+ {id:"entrevistas",n:"08",t:"Entrevistas",notes:["O videomaker também poderá realizar a captação de entrevistas para os vídeos oficiais, além dos conteúdos destinados aos stories."]},
+ {id:"arena",n:"09",t:"Arena e Experiências"},
+ {id:"parceiros",n:"10",t:"Parceiros"},
+ {id:"fotos",n:"11",t:"Fotos Disponíveis"},
+ {id:"repost",n:"12",t:"Repost"}
+];
+const A=["Aleff","Thiago","Manu","Paulo"];
+const E=[
+ {s:"abertura",st:"Story 01",by:["Alícia"],team:A,d:"Identificação do evento e movimentação dos participantes.",f:"Hoje é dia de Circuito UNINTA Run em Itapipoca!"},
+ {s:"aquecimento",st:"Story 02",by:["Kércia","Kaline"],team:A,d:"Participantes se preparando e fazendo alongamentos. Orientações e registros das assessorias esportivas.",f:"A preparação está a todo vapor!"},
+ {s:"aquecimento",st:"Stories 03 e 04",by:["Kércia","Kaline"],team:A,d:"Entrevista com o Dr. Allysson ou 02 corredores (utilizar a moldura disponível no Drive)."},
+ {s:"largada",st:"Story 05",by:["Alícia"],team:["Kércia","Kaline",...A],d:"Concentração dos participantes e contagem regressiva. Vídeo da largada em diferentes ângulos.",f:"É hora de correr e superar limites!"},
+ {s:"ativacao",st:"Story 06",by:["Ângelo"],team:["Adriano","Nayane"],d:"Registro da 1ª ativação (Bateria).",f:"A energia tomou conta do percurso!"},
+ {s:"percurso",st:"Story 07",km:"3 km",by:["Camila"],team:["Eduardo","Gabriel"],d:"Trajeto de 3 km.",f:"3 km de energia, superação e muita disposição!"},
+ {s:"percurso",st:"Story 08",km:"3 km",by:["Camila"],team:["Eduardo","Gabriel"],d:"Ativação (Saxofone), pontos de hidratação e suporte da equipe de pronto atendimento.",f:"A energia não para por aqui!"},
+ {s:"percurso",st:"Story 09",km:"5 km",by:["Vívian"],team:["Sávio","João Pedro"],d:"Trajeto de 5 km.",f:"O desafio dos 5 km está a todo vapor!"},
+ {s:"percurso",st:"Story 10",km:"5 km",by:["Vívian"],team:["Sávio","João Pedro"],d:"Ativação (DJ) e pontos de hidratação.",f:"Tem DJ, tem animação e tem hidratação!"},
+ {s:"percurso",st:"Story 11",km:"10 km",by:["Victor"],team:["Laura"],d:"Trajeto de 10 km. Pontos de hidratação e suporte da equipe de pronto atendimento.",f:"10 km de desafio, resistência e superação!"},
+ {s:"chegada",st:"Story 12",by:["Kércia","Kaline"],team:A,d:"Participantes cruzando a linha de chegada.",f:"Você conseguiu!"},
+ {s:"chegada",st:"Story 13",by:["Ângelo"],team:["Adriano","Nayane"],d:"Entrega das medalhas e quadra.",f:"Uma conquista para celebrar!"},
+ {s:"chegada",st:"Story 14",by:["Victor"],team:["Victor","Laura"],d:"Aulão Ritmos.",f:"Energia, movimento e muita animação!"},
+ {s:"premiacao",st:"Stories 15 e 16",by:["Camila"],team:["Camila","Eduardo","Gabriel"],d:"Registro dos vencedores e entrega das premiações. Fotos oficiais — Gabriel.",f:"O esforço de cada quilômetro merece ser celebrado!"},
+ {s:"entrevistas",st:"Stories 17 e 18",by:["Kaline"],team:["Kércia","Kaline",...A],d:"01 – Profa. Dra. Cyntia Monteiro e 01 corredor."},
+ {s:"entrevistas",st:"Story 19",by:["Vívian"],team:["Vívian","Sávio","João Pedro"],d:"02 corredores (01 mulher e 01 homem)."},
+ {s:"arena",st:"Story 20",by:["Ângelo"],team:["Adriano","Nayane"],d:"Alimentação (lanche no celeiro, frutas e água de coco).",f:"Depois do desafio, é hora de repor as energias!"},
+ {s:"arena",st:"Story 21",by:["Ângelo"],team:["Adriano","Nayane"],d:"Programação musical, recovery e ações dos cursos.",f:"É hora de curtir uma boa música com a Banda São 02 e aproveitar aquele momento de recovery para renovar as energias!"},
+ {s:"arena",st:"Story 22",by:["Victor"],team:["Victor","Laura"],d:"Interação entre participantes (programação musical, recovery e ações dos cursos).",f:"A experiência vai muito além da corrida!"},
+ {s:"parceiros",st:"Stories 23 e 24",by:["Camila"],team:["Eduardo","Gabriel"],d:"Ativações dos patrocinadores.",f:"Nossos parceiros fazem parte dessa história."},
+ {s:"fotos",st:"Arte",by:["Alícia"],team:["Alícia"],d:"Disponibilizar o link com as fotos.",f:"Atenção, corredores! As fotos do Circuito UNINTA Run em Itapipoca já estão disponíveis. Reviva os melhores momentos dessa experiência."},
+ {s:"repost",st:"Repost",by:["Marketing UNINTA Itapipoca"],team:["Marketing UNINTA Itapipoca"],d:"Após a finalização dos stories. Responsabilidade do Marketing do UNINTA Itapipoca."}
+];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug=v=>v.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const has=(e,p)=>e.by.includes(p)||e.team.includes(p);
+const people=[...new Set(E.flatMap(e=>[...e.by,...e.team]))].sort((a,b)=>a.localeCompare(b,"pt"));
+const bySlug=Object.fromEntries(people.map(p=>[slug(p),p]));
+const count=p=>E.filter(e=>has(e,p)).length;
+let cur=null;
+
+const $=id=>document.getElementById(id);
+$("menu").innerHTML=S.map(s=>`<button type="button" data-go="${s.id}"><b>${s.n}</b>${esc(s.t)}</button>`).join("");
+$("chips").innerHTML=`<button type="button" class="chip all" data-p="">Todos</button>`+people.map(p=>`<button type="button" class="chip" data-p="${slug(p)}">${esc(p)}<small>${count(p)}</small></button>`).join("");
+const pills=(list,cls)=>list.map(p=>`<button type="button" class="pp" data-p="${slug(p)}">${esc(p)}</button>`).join("");
+$("stages").innerHTML=S.map(s=>`<section class="stage" id="${s.id}">
+ <div class="sh"><span class="n">${s.n}</span><h2>${esc(s.t)}</h2></div>
+ ${s.intro?`<p class="intro">${esc(s.intro)}</p>`:""}
+ <div class="grid">${E.map((e,i)=>e.s!==s.id?"":`<article class="bib" data-i="${i}">
+  <div class="bt"><span class="st">${esc(e.st)}</span><span>${e.km?`<span class="tag">${esc(e.km)}</span>`:""}</span></div>
+  <div class="bb">
+   <p class="mine" hidden></p>
+   <p>${esc(e.d)}</p>
+   <dl class="role"><dt>Publica</dt><dd>${pills(e.by)}</dd><dt>Equipe</dt><dd>${pills(e.team)}</dd></dl>
+   ${e.f?`<div class="q"><div><small>Frase temática</small><blockquote>“${esc(e.f)}”</blockquote></div><button type="button" class="cp" data-f="${i}">Copiar</button></div>`:""}
+  </div></article>`).join("")}</div>
+ ${(s.notes||[]).map(n=>`<p class="note"><b>Observação:</b> ${esc(n)}</p>`).join("")}
+</section>`).join("");
+
+function apply(){
+  const p=cur;
+  document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(p?c.dataset.p===slug(p):c.dataset.p==="")));
+  let total=0;
+  S.forEach(s=>{
+    const sec=$(s.id);let vis=0;
+    sec.querySelectorAll(".bib").forEach(b=>{
+      const e=E[b.dataset.i],ok=!p||has(e,p);b.hidden=!ok;if(ok)vis++;
+      const m=b.querySelector(".mine");
+      if(p&&ok){const r=[];if(e.by.includes(p))r.push("Você publica este story");if(e.team.includes(p))r.push("Você está na equipe de captação");m.textContent=r.join(" · ");m.hidden=false}else m.hidden=true;
+      b.querySelectorAll(".pp").forEach(x=>x.classList.toggle("me",!!p&&x.dataset.p===slug(p)));
+    });
+    sec.hidden=!vis;total+=vis;
+    document.querySelector(`[data-go="${s.id}"]`).classList.toggle("off",!vis);
+  });
+  $("who").classList.toggle("on",!!p);
+  $("empty").hidden=total>0;
+  if(p){
+    $("whoName").textContent=p;
+    const pub=E.filter(e=>e.by.includes(p)).length,eq=E.filter(e=>e.team.includes(p)).length;
+    $("whoSum").textContent=`${total} ${total===1?"tarefa":"tarefas"} · publica ${pub} · equipe em ${eq}`;
+  }
+}
+function setP(s,scroll){
+  cur=bySlug[s]||null;
+  try{history.replaceState(null,"",cur?"#p-"+slug(cur):location.pathname+location.search)}catch(_){}
+  apply();
+  if(scroll&&cur){const f=document.querySelector(".stage:not([hidden])");f&&f.scrollIntoView({block:"start"})}
+}
+document.addEventListener("click",ev=>{
+  const g=ev.target.closest("[data-go]");
+  if(g){if(!g.classList.contains("off"))$(g.dataset.go).scrollIntoView({block:"start"});return}
+  const c=ev.target.closest("[data-p]");
+  if(c){const s=c.dataset.p;setP(cur&&slug(cur)===s&&c.classList.contains("pp")?"":s,c.classList.contains("pp")?false:true);return}
+  const f=ev.target.closest("[data-f]");
+  if(f){const t=E[f.dataset.f].f;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{f.textContent="Copiado!"},()=>{f.textContent="Selecione o texto"}).finally(()=>setTimeout(()=>f.textContent="Copiar",1600))}
+});
+$("clear").addEventListener("click",()=>setP("",false));
+$("top").addEventListener("click",ev=>{ev.preventDefault();window.scrollTo({top:0})});
+const fromHash=()=>{const h=location.hash.slice(1);setP(h.startsWith("p-")?h.slice(2):"",false)};
+window.addEventListener("hashchange",fromHash);
+fromHash();
+}
+</script>
+</body>
+</html>
