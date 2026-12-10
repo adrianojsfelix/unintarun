@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cobertura UNINTA Run Itapipoca</title>
-<meta name="claude:search" content="Portal do planejamento de cobertura de stories de uma corrida de rua, no visual preto e amarelo do evento. Menu fixo com as etapas, busca e acesso rápido por nome: ao tocar num nome só aparecem as tarefas daquela pessoa, com caixas para marcar o que já foi feito. Blocos amarelos por story, frases temáticas com botão de copiar, observações em destaque e links do Drive.">
+<meta name="claude:search" content="Portal do planejamento de cobertura de stories de uma corrida de rua, no visual preto e amarelo do evento, com o logo animado no cabeçalho. Menu fixo com as etapas, busca e acesso rápido por nome: ao tocar num nome só aparecem as tarefas daquela pessoa, com caixas para marcar o que já foi feito. Blocos amarelos por story, frases temáticas com botão de copiar, observações em destaque e links do Drive.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -32,13 +32,15 @@ button{cursor:pointer}
 .wrap{max-width:980px;margin:auto;padding-inline:max(4vw,14px)}
 
 /* cabeçalho do documento */
-.top{background:var(--blk);color:#fff;position:relative}
-.top .wrap{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding-top:22px;padding-bottom:18px}
+.top{background:#000;color:#fff;position:relative}
+.top .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
 .top h1{font-size:clamp(24px,5vw,44px);font-weight:800;text-transform:uppercase;letter-spacing:.01em}
 .top .sub{font-size:clamp(14px,2.4vw,20px);text-transform:uppercase;margin-top:4px}
 .band{height:clamp(18px,3vw,30px);background:var(--yel)}
-.seal{flex:none;width:clamp(120px,26vw,250px);margin-bottom:calc(-1 * clamp(64px,10vw,110px));background:var(--yel);border-radius:clamp(14px,2.4vw,24px);padding:clamp(10px,1.6vw,16px);position:relative;z-index:2;box-shadow:0 6px 0 #0002}
-.seal img{display:block;width:100%;height:auto}
+.seal{flex:none;width:clamp(260px,44vw,470px);aspect-ratio:16/9;margin-right:-2vw;border:0;padding:0;background:#000;cursor:pointer;position:relative;
+ -webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 70%,transparent 100%)}
+.seal video,.seal img{display:block;width:100%;height:100%;object-fit:cover}
+.seal:focus-visible{outline:3px solid var(--yel)}
 
 /* menu */
 .nav{position:sticky;top:0;z-index:30;background:var(--blk);color:#fff;box-shadow:0 3px 0 var(--yel)}
@@ -132,8 +134,8 @@ button{cursor:pointer}
 .toast.on{transform:translateX(-50%) translateY(0)}
 footer{margin-top:48px;background:var(--blk);color:#fff;border-top:6px solid var(--yel);text-align:center;padding:22px 16px;font-size:14px}
 @media(max-width:600px){
- .top .wrap{flex-direction:column-reverse;align-items:flex-start;gap:12px}
- .seal{margin-bottom:0;width:150px}
+ .top .wrap{flex-direction:column-reverse;align-items:stretch;gap:0;padding-bottom:18px}
+ .seal{width:calc(100% + 8vw);margin:0 -4vw}
  .bs{grid-template-columns:minmax(0,1fr);padding-left:18px}
  .done{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px}
  .bf{flex-wrap:wrap}.bf .tx{flex:1 1 200px}
@@ -150,7 +152,7 @@ footer{margin-top:48px;background:var(--blk);color:#fff;border-top:6px solid var
       <h1>Planejamento de cobertura</h1>
       <p class="sub">Circuito UNINTA Run em Itapipoca</p>
     </div>
-    <div class="seal"><img src="assets/logo.png" alt="Circuito UNINTA Run Itapipoca" width="640" height="387"></div>
+    <button type="button" class="seal" id="seal" aria-label="Circuito UNINTA Run Itapipoca: tocar a animação do logo de novo"><video id="logoVid" muted playsinline preload="auto" poster="assets/logo-anim.jpg" width="640" height="360" aria-hidden="true"><source src="assets/logo-anim.webm" type="video/webm"><source src="assets/logo-anim.mp4" type="video/mp4"></video></button>
   </div>
   <div class="band"></div>
 </header>
@@ -325,6 +327,13 @@ $("q").addEventListener("keydown",ev=>{
   if(ev.key==="Enter"){const c=document.querySelector(".chip[data-k]:not([hidden])");if(c){setP(c.dataset.p,true);$("q").value="";$("q").dispatchEvent(new Event("input"))}}
   if(ev.key==="Escape"){$("q").value="";$("q").dispatchEvent(new Event("input"))}
 });
+
+/* animação do logo: toca uma vez e para no logo pronto; toque para repetir */
+const vid=$("logoVid");
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const play=()=>{try{vid.currentTime=0;const r=vid.play();r&&r.catch(()=>{})}catch(_){}};
+if(!calm)play();
+$("seal").addEventListener("click",play);
 
 /* menu acompanha a rolagem */
 const menu=$("menu");
