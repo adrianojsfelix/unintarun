@@ -296,6 +296,7 @@ footer{margin-top:48px;background:var(--blk);color:#fff;border-top:6px solid var
   <symbol fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-entrevistas" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v4.5M8.5 21.5h7"/></symbol>
   <symbol fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-arena" viewBox="0 0 24 24"><path d="M2.5 20.5 12 6l9.5 14.5z"/><path d="M9 20.5 12 15l3 5.5M12 6V2.5l3.5 1.2L12 5"/></symbol>
   <symbol fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-parceiros" viewBox="0 0 24 24"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></symbol>
+  <symbol fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-assinatura" viewBox="0 0 24 24"><path d="M14.5 3.5l4 4L9 17l-5 1 1-5z"/><path d="M12.5 5.5l4 4M3 21.5c1.6-1.3 2.9-1.3 4.2 0s2.6 1.3 4 0 2.6-1.3 4 0"/></symbol>
   <symbol fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-fotos" viewBox="0 0 24 24"><path d="M4 7.5h3l1.6-2.5h6.8L17 7.5h3a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5z"/><circle cx="12" cy="13" r="3.5"/></symbol>
   <symbol fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-repost" viewBox="0 0 24 24"><path d="M3.5 11V9.5a3 3 0 0 1 3-3h13M16.5 3.5l3 3-3 3M20.5 13v1.5a3 3 0 0 1-3 3h-13M7.5 20.5l-3-3 3-3"/></symbol>
   <symbol fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
@@ -320,14 +321,15 @@ const S=[
  {id:"arena",n:"08",t:"Arena e Experiências"},
  {id:"parceiros",n:"09",t:"Parceiros"},
  {id:"premiacao",n:"10",t:"Premiação"},
- {id:"fotos",n:"11",t:"Fotos Disponíveis"},
- {id:"repost",n:"12",t:"Repost"}
+ {id:"assinatura",n:"11",t:"Assinatura"},
+ {id:"fotos",n:"12",t:"Fotos Disponíveis"},
+ {id:"repost",n:"13",t:"Repost"}
 ];
 const A=["Aleff","Thiago","Manu","Paulo"];
 const E=[
  {s:"abertura",st:"Story 01",by:["Alícia"],team:A,d:["Identificação do evento e movimentação dos participantes."],f:"Hoje é dia de Circuito UNINTA Run em Itapipoca!"},
  {s:"aquecimento",st:"Story 02",by:["Kércia","Kaline"],team:A,d:["Participantes se preparando e fazendo alongamentos.","Orientações e registros das assessorias esportivas."],f:"A preparação está a todo vapor!"},
- {s:"aquecimento",st:"Stories 03 e 04",by:["Kércia","Kaline"],team:A,d:["Entrevista com o Dr. Allysson ou 02 corredores (utilizar a moldura disponível no Drive)."]},
+ {s:"aquecimento",st:"Stories 03 e 04",by:["Kércia","Kaline"],team:A,d:["Entrevista com o Dr. Allysson e 1 corredor (utilizar a moldura disponível no Drive)."]},
  {s:"largada",st:"Story 05",by:["Alícia"],team:["Kércia","Kaline",...A],d:["Concentração dos participantes e contagem regressiva.","Vídeo da largada em diferentes ângulos."],f:"É hora de correr e superar limites!"},
  {s:"ativacao",st:"Story 06",by:["Ângelo"],team:["Adriano","Nayane"],d:["Registro da 1ª ativação (Bateria)."],f:"A energia tomou conta do percurso!"},
  {s:"percurso",t:"Percurso (3 km)",st:"Story 07",by:["Camila"],team:["Eduardo","Gabriel"],d:["Trajeto de 3 km."],f:"3 km de energia, superação e muita disposição!"},
@@ -336,18 +338,19 @@ const E=[
  {s:"percurso",t:"Percurso (5 km)",st:"Story 10",by:["Vívian"],team:["Sávio","João Pedro"],d:["Ativação (DJ) e pontos de hidratação."],f:"Tem DJ, tem animação e tem hidratação!"},
  {s:"percurso",t:"Percurso (10 km)",st:"Story 11",by:["Victor"],team:["Laura"],d:["Trajeto de 10 km.","Pontos de hidratação e suporte da equipe de pronto atendimento."],f:"10 km de desafio, resistência e superação!",
   o:"Após a finalização do percurso, as equipes retornarão ao UNINTA Itapipoca para dar continuidade à cobertura em outros pontos."},
- {s:"chegada",st:"Story 12",by:["Kércia","Kaline"],team:A,d:["Participantes cruzando a linha de chegada."],f:"Você conseguiu!"},
+ {s:"chegada",st:"Story 12",by:["Kaline"],team:A,d:["Participantes cruzando a linha de chegada."],f:"Você conseguiu!"},
  {s:"chegada",st:"Story 13",by:["Ângelo"],team:["Adriano","Nayane"],d:["Entrega das medalhas e quadra."],f:"Uma conquista para celebrar!"},
  {s:"chegada",st:"Story 14",by:["Victor"],team:["Victor","Laura"],d:["Aulão Ritmos."],f:"Energia, movimento e muita animação!"},
- {s:"entrevistas",st:"Stories 17 e 18",by:["Kaline"],team:["Kércia","Kaline",...A],d:["01 – Profa. Dra. Cyntia Monteiro e 01 corredor. (utilizar a moldura disponível no Drive)."],
+ {s:"entrevistas",st:"Stories 15 e 16",by:["Kaline"],team:["Kércia","Kaline",...A],d:["01 – Profa. Dra. Cyntia Monteiro e 01 corredor. (utilizar a moldura disponível no Drive)."],
   o:"O videomaker também poderá realizar a captação de entrevistas para os vídeos oficiais, além dos conteúdos destinados aos stories."},
- {s:"entrevistas",st:"Story 19",by:["Vívian"],team:["Vívian","Sávio","João Pedro"],d:["02 corredores (01 mulher e 01 homem)."]},
- {s:"arena",st:"Story 20",by:["Ângelo"],team:["Adriano","Nayane"],d:["Alimentação (lanche no celeiro, frutas e água de coco)."],f:"Depois do desafio, é hora de repor as energias!"},
- {s:"arena",st:"Story 21",by:["Ângelo"],team:["Adriano","Nayane"],d:["Programação musical, recovery e ações dos cursos."],f:"É hora de curtir uma boa música com a Banda São 02 e aproveitar aquele momento de recovery para renovar as energias!"},
- {s:"arena",st:"Story 22",by:["Victor"],team:["Victor","Laura"],d:["Interação entre participantes (programação musical, recovery e ações dos cursos)."],f:"A experiência vai muito além da corrida!"},
- {s:"parceiros",st:"Stories 23 e 24",by:["Camila"],team:["Eduardo","Gabriel"],d:["Ativações dos patrocinadores."],f:"Nossos parceiros fazem parte dessa história."},
- {s:"premiacao",st:"Stories 15 e 16",by:["Camila"],team:["Camila","Eduardo","Gabriel"],d:["Registro dos vencedores e entrega das premiações.","Fotos oficiais — Gabriel."],f:"O esforço de cada quilômetro merece ser celebrado!",
+ {s:"entrevistas",st:"Story 17",by:["Vívian"],team:["Vívian","Sávio","João Pedro"],d:["01 corredor"]},
+ {s:"arena",st:"Story 18",by:["Ângelo"],team:["Adriano","Nayane"],d:["Alimentação (lanche no celeiro, frutas e água de coco)."],f:"Depois do desafio, é hora de repor as energias!"},
+ {s:"arena",st:"Story 19",by:["Ângelo"],team:["Adriano","Nayane"],d:["Programação musical, recovery e ações dos cursos."],f:"É hora de curtir uma boa música com a Banda São 02 e aproveitar aquele momento de recovery para renovar as energias!"},
+ {s:"arena",st:"Story 20",by:["Victor"],team:["Victor","Laura"],d:["Interação entre participantes (programação musical, recovery e ações dos cursos)."],f:"A experiência vai muito além da corrida!"},
+ {s:"parceiros",st:"Stories 21 e 22",by:["Camila"],team:["Eduardo","Gabriel"],d:["Ativações dos patrocinadores."],f:"Nossos parceiros fazem parte dessa história."},
+ {s:"premiacao",st:"Stories 23 e 24",by:["Camila"],team:["Camila","Eduardo","Gabriel"],d:["Registro dos vencedores e entrega das premiações.","Fotos oficiais — Gabriel."],f:"O esforço de cada quilômetro merece ser celebrado!",
   o:"Para os stories, o foco deve ser nas premiações dos pódios das categorias de 5 km e 10 km. A premiação será individual, contemplando atletas das categorias masculina e feminina."},
+ {s:"assinatura",st:"Story 25",by:["Ângelo"],team:["Adriano","Nayane"],d:["Momentos de assinatura dos participantes do circuito."],f:"Cada assinatura representa uma parceria que fortalece o circuito UNINTA Run!"},
  {s:"fotos",st:"Arte",by:["Alícia"],team:["Alícia"],d:["Disponibilizar o link com as fotos."],f:"Atenção, corredores! As fotos do Circuito UNINTA Run em Itapipoca já estão disponíveis. Reviva os melhores momentos dessa experiência."},
  {s:"repost",st:"Após a finalização dos stories",by:[],team:["Marketing UNINTA Itapipoca"],d:["Responsabilidade do Marketing do UNINTA Itapipoca."]}
 ];
@@ -359,7 +362,10 @@ const has=(e,p)=>e.by.includes(p)||e.team.includes(p);
 const people=[...new Set(E.flatMap(e=>[...e.by,...e.team]))].sort((a,b)=>a.localeCompare(b,"pt"));
 const bySlug=Object.fromEntries(people.map(p=>[slug(p),p]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
-let done=store.get("uir-done",{});
+/* marcações "Feito": a numeração dos stories mudou em 11/12; leva as marcações antigas para o número novo */
+const RENUM={"Stories 17 e 18":"Stories 15 e 16","Story 19":"Story 17","Story 20":"Story 18","Story 21":"Story 19","Story 22":"Story 20","Stories 23 e 24":"Stories 21 e 22","Stories 15 e 16":"Stories 23 e 24"};
+let done=store.get("uir-done2",null);
+if(!done){const old=store.get("uir-done",{});done={};for(const k in old)done[RENUM[k]||k]=old[k];store.set("uir-done2",done)}
 let cur=null,inOri=false;
 const nm=p=>`<button type="button" class="nm" data-p="${slug(p)}">${esc(p)}</button>`;
 const list=a=>a.length<2?a.map(nm).join(""):a.slice(0,-1).map(nm).join(", ")+" e "+nm(a[a.length-1]);
@@ -430,7 +436,7 @@ document.addEventListener("click",ev=>{
 document.addEventListener("change",ev=>{
   const c=ev.target.closest("[data-d]");if(!c)return;
   const k=E[c.dataset.d].st;if(c.checked)done[k]=1;else delete done[k];
-  store.set("uir-done",done);paintDone();if(c.checked)toast(k+" feito ✓");
+  store.set("uir-done2",done);paintDone();if(c.checked)toast(k+" feito ✓");
 });
 $("clear").addEventListener("click",()=>setP("",false));
 $("q").addEventListener("input",()=>{
